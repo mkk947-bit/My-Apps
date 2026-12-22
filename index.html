@@ -8,47 +8,68 @@
         body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0B1120; color: #F8FAFC; margin: 0; padding: 20px; }
         .header { text-align: center; padding: 25px; background: #162032; border: 2px solid #D4AF37; border-radius: 16px; margin-bottom: 24px; }
         .header h1 { color: #D4AF37; margin: 0 0 8px; font-size: 22px; }
-        .header p { color: #94A3B8; margin: 0; font-size: 14px; }
+        .header p { color: #94A3B8; margin: 0 0 14px; font-size: 14px; }
+        .lock-btn { background: #1E293B; color: #D4AF37; border: 1px solid #D4AF37; padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; max-width: 900px; margin: auto; }
         .card { background: #162032; border: 1px solid #334155; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+        .private-card { border: 1.5px solid #D4AF37; display: none; }
         .badge { display: inline-block; background: #0284C7; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 12px; margin-bottom: 10px; width: fit-content; }
+        .badge-priv { background: #B45309; }
         .card h2 { margin: 0 0 10px; font-size: 18px; color: #F8FAFC; }
         .card p { color: #94A3B8; font-size: 14px; line-height: 1.6; margin: 0 0 18px; }
-        .btn { display: block; text-align: center; background: #059669; color: #fff; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; }
+        .btn { display: block; text-align: center; background: #059669; color: #fff; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 15px; }
         .btn:hover { background: #047857; }
     </style>
 </head>
 <body>
     <div class="header">
         <h1>منصة تطبيقاتي الخاصة</h1>
-        <p>تحميل مباشر لأحدث إصدارات تطبيقات الأندرويد المخصصة</p>
+        <p>تحميل مباشر لأحدث إصدارات تطبيقات الأندرويد</p>
+        <button class="lock-btn" onclick="unlockPrivate()">🔒 دخول القسم الخاص</button>
     </div>
 
     <div class="grid">
+        <!-- 1. قسم التطبيقات العامة (تظهر للجميع) -->
         <div class="card">
             <div>
-                <span class="badge">الإصدار الأحدث • أندرويد</span>
-                <h2>كشف عتاد وزارة الدفاع (Excel)</h2>
-                <p>نظام إداري وفني متكامل للتعرف الذكي على الأجهزة بالكاميرا، مسح الباركود S/N، وإصدار كشوفات إكسل رسمية مستقلة لكل فيلق.</p>
-            </div>
-            <a id="btn1" class="btn">⬇️ تحميل التطبيق (APK)</a>
-        </div>
-
-        <div class="card">
-            <div>
-                <span class="badge">الإصدار الأحدث • أندرويد</span>
+                <span class="badge">تطبيق عام • أندرويد</span>
                 <h2>منظف الصور بالنمط</h2>
                 <p>أداة ذكية لفحص المعرض، اكتشاف الصور المتشابهة بنفس القالب، معاينتها وتحديدها بدقة لحذفها بضغطة واحدة.</p>
             </div>
-            <a id="btn2" class="btn">⬇️ تحميل التطبيق (APK)</a>
+            <a id="app_public_1" class="btn">⬇️ تحميل التطبيق (APK)</a>
+        </div>
+
+        <!-- 2. قسم التطبيقات الخاصة (مخفية خلف الرمز السري) -->
+        <div class="card private-card">
+            <div>
+                <span class="badge badge-priv">تطبيق خاص • محمي</span>
+                <h2>كشف عتاد وزارة الدفاع (Excel)</h2>
+                <p>نظام إداري وفني للتعرف الذكي على الأجهزة بالكاميرا، مسح الباركود S/N، وإصدار كشوفات إكسل رسمية لكل فيلق.</p>
+            </div>
+            <a id="app_private_1" class="btn">⬇️ تحميل النسخة الخاصة (APK)</a>
         </div>
     </div>
 
     <script>
         var host = atob("aHR0cHM6Ly9naXRodWIuY29tLw==");
         var user = "mkk947-bit/";
-        document.getElementById("btn1").href = host + user + "Tech-Card-Excel/releases/latest/download/app-debug.apk";
-        document.getElementById("btn2").href = host + user + "Photo-cleaner/releases/latest/download/app-debug.apk";
+        var SECRET_PIN = "2026"; // غيّر الرمز السري هنا
+
+        // روابط التحميل المباشر
+        document.getElementById("app_public_1").href = host + user + "Photo-cleaner/releases/latest/download/app-debug.apk";
+        document.getElementById("app_private_1").href = host + user + "Tech-Card-Excel/releases/latest/download/app-debug.apk";
+
+        function unlockPrivate() {
+            var pin = prompt("أدخل الرمز السري للقسم الخاص:");
+            if (pin === SECRET_PIN) {
+                var items = document.getElementsByClassName("private-card");
+                for (var i = 0; i < items.length; i++) {
+                    items[i].style.display = "flex";
+                }
+            } else if (pin !== null) {
+                alert("الرمز السري غير صحيح!");
+            }
+        }
     </script>
 </body>
 </html>
